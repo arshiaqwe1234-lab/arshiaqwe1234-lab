@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberStrike | Game Download</title>
+    <meta name="description" content="Download CyberStrike - Limited time offer with 3-month premium access timer">
+    <meta name="keywords" content="game download, action game, premium access, timer, limited offer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'factory-dark': '#0a0a0a',
+                        'factory-gray': '#1a1a1a',
+                        'factory-accent': '#2a2a2a',
+                        'neon-blue': '#00a8ff',
+                        'neon-purple': '#9c88ff',
+                        'steel': '#7f8c8d',
+                        'industrial': '#34495e'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'scan-line': 'scan-line 3s linear infinite',
+                        'flicker': 'flicker 0.5s infinite alternate'
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { 'box-shadow': '0 0 5px #00a8ff' },
+                            '50%': { 'box-shadow': '0 0 20px #00a8ff, 0 0 30px #00a8ff' }
+                        },
+                        'scan-line': {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100vh)' }
+                        },
+                        'flicker': {
+                            '0%': { opacity: '1' },
+                            '100%': { opacity: '0.7' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .factory-grid {
+            background-image: 
+                linear-gradient(to right, #222 1px, transparent 1px),
+                linear-gradient(to bottom, #222 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .timer-digit {
+            background: linear-gradient(180deg, #2c3e50 0%, #1c2833 100%);
+            border: 2px solid #00a8ff;
+            box-shadow: inset 0 0 10px rgba(0, 168, 255, 0.3);
+        }
+        
+        .pipeline {
+            background: repeating-linear-gradient(
+                90deg,
+                #2a2a2a,
+                #2a2a2a 10px,
+                #333 10px,
+                #333 20px
+            );
+        }
+        
+        .steel-button {
+            background: linear-gradient(180deg, #34495e 0%, #2c3e50 100%);
+            border: 1px solid #00a8ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .steel-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0) 80%
+            );
+            transform: rotate(30deg);
+        }
+        
+        .scan-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00a8ff, transparent);
+            animation: scan-line 3s linear infinite;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-roboto text-gray-200 factory-grid scan-overlay">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-factory-dark/95 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-neon-blue rounded-lg flex items-center justify-center animate-pulse-glow">
+                        <i class="fas fa-gamepad text-white text-xl"></i>
+                    </div>
+                    <h1 class="font-orbitron text-2xl font-bold text-white">
+                        <span class="text-neon-blue">CYBER</span><span class="text-white">STRIKE</span>
+                    </h1>
+                </div>
+                
+                <nav class="hidden md:block">
+                    <ul id="nav-list" class="flex gap-8"></ul>
+                </nav>
+                
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="w-10 h-10 rounded-full bg-factory-accent border border-gray-700 flex items-center justify-center hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-cog text-neon-blue"></i>
+                    </button>
+                    <button class="steel-button px-6 py-2 rounded-lg font-orbitron text-sm hover:animate-pulse-glow transition-all">
+                        <i class="fas fa-user mr-2"></i>LOGIN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Game Showcase Section -->
+        <section class="mb-16">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="relative border-4 border-gray-800 rounded-xl overflow-hidden">
+                        <img src="https://picsum.photos/800/500?random=1" alt="CyberStrike Game Screenshot - Futuristic city battle scene" class="w-full h-auto" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-red-600/90 px-3 py-1 rounded-md font-orbitron text-sm">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>RATED 18+
+                        </div>
+                    </div>
+                    <div class="pipeline h-2 mt-6 rounded-full"></div>
+                </div>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="font-orbitron text-4xl font-bold mb-4">
+                            <span class="text-white">DOWNLOAD</span>
+                            <span class="text-neon-blue ml-2">CYBERSTRIKE</span>
+                        </h2>
+                        <p class="text-gray-400 text-lg mb-6">
+                            Immerse yourself in the ultimate futuristic combat experience. 
+                            CyberStrike combines cutting-edge graphics with intense multiplayer action.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4 mb-8">
+                            <div class="flex items-center">
+                                <i class="fas fa-microchip text-neon-blue mr-2"></i>
+                                <span class="text-sm">Ray Tracing</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-users text-neon-purple mr-2"></i>
+                                <span class="text-sm">64 Players</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-hdd text-steel mr-2"></i>
+                                <span class="text-sm">85GB</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-globe text-green-400 mr-2"></i>
+                                <span class="text-sm">Worldwide</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Timer Section -->
+                    <div class="bg-factory-gray border border-gray-800 rounded-xl p-6">
+                        <h3 class="font-orbitron text-xl font-bold mb-4 text-center">
+                            <i class="fas fa-clock text-neon-blue mr-2"></i>
+                            LIMITED TIME OFFER
+                        </h3>
+                        <p class="text-center text-gray-400 mb-6">
+                            Premium access available for next 3 months only. Timer expires: 
+                            <span class="text-neon-blue font-bold">December 31, 2024</span>
+                        </p>
+                        
+                        <div class="grid grid-cols-4 gap-4 mb-6">
+                            <div class="text-center">
+                                <div id="days" class="timer-digit text-4xl font-orbitron font-bold py-4 rounded-lg mb-2">90</div>
+                                <div class="text-sm text-gray-400">DAYS</div>
+                            </div>
+                            <div class="text-center">
+                                <div id="hours" class="timer-digit text-4xl font-orbitron font-bold py-4 rounded-lg mb-2">00</div>
+                                <div class="text-sm text-gray-400">HOURS</div>
+                            </div>
+                            <div class="text-center">
+                                <div id="minutes" class="timer-digit text-4xl font-orbitron font-bold py-4 rounded-lg mb-2">00</div>
+                                <div class="text-sm text-gray-400">MINUTES</div>
+                            </div>
+                            <div class="text-center">
+                                <div id="seconds" class="timer-digit text-4xl font-orbitron font-bold py-4 rounded-lg mb-2">00</div>
+                                <div class="text-sm text-gray-400">SECONDS</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button id="download-btn" class="flex-1 bg-gradient-to-r from-neon-blue to-neon-purple text-white font-orbitron font-bold py-4 rounded-lg hover:opacity-90 transition-all duration-300 text-lg">
+                                <i class="fas fa-download mr-3"></i>DOWNLOAD NOW (45.2 GB)
+                            </button>
+                            <button class="px-6 py-4 border border-neon-blue text-neon-blue font-orbitron rounded-lg hover:bg-neon-blue/10 transition-colors">
+                                <i class="fas fa-info-circle mr-2"></i>DETAILS
+                            </button>
+                        </div>
+                        
+                        <div class="mt-4 text-center text-sm text-gray-500">
+                            <i class="fas fa-shield-alt mr-2"></i>Secure download • 100% Virus Free
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Game Features -->
+        <section class="mb-16">
+            <h2 class="font-orbitron text-3xl font-bold text-center mb-12">
+                <span class="text-white">GAME</span>
+                <span class="text-neon-blue ml-2">FEATURES</span>
+            </h2>
+            <div id="features-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+        
+        <!-- System Requirements -->
+        <section class="mb-16">
+            <div class="bg-factory-gray border border-gray-800 rounded-xl p-8">
+                <h2 class="font-orbitron text-3xl font-bold mb-8">
+                    <i class="fas fa-desktop text-neon-blue mr-3"></i>
+                    SYSTEM REQUIREMENTS
+                </h2>
+                <div id="requirements-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+            </div>
+        </section>
+        
+        <!-- Screenshots Gallery -->
+        <section class="mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="font-orbitron text-3xl font-bold">
+                    <span class="text-white">SCREENSHOTS</span>
+                </h2>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 border border-gray-700 rounded-lg flex items-center justify-center hover:border-neon-blue transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="w-10 h-10 border border-gray-700 rounded-lg flex items-center justify-center hover:border-neon-blue transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="screenshots-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </section>
+        
+        <!-- Download Stats -->
+        <section class="mb-16">
+            <div class="bg-factory-dark border border-gray-800 rounded-xl p-8">
+                <h2 class="font-orbitron text-2xl font-bold text-center mb-8">
+                    <i class="fas fa-chart-line text-neon-blue mr-3"></i>
+                    LIVE DOWNLOAD STATISTICS
+                </h2>
+                <div id="stats-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+                <div class="mt-8 pt-8 border-t border-gray-800">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-gray-400">Current Download Speed</div>
+                            <div class="font-orbitron text-2xl text-neon-blue">124.5 MB/s</div>
+                        </div>
+                        <div class="relative w-2/3 h-4 bg-gray-900 rounded-full overflow-hidden">
+                            <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-neon-blue to-neon-purple rounded-full animate-pulse" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-factory-dark border-t border-gray-900">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-neon-blue rounded flex items-center justify-center">
+                            <i class="fas fa-gamepad text-white"></i>
+                        </div>
+                        <h3 class="font-orbitron text-xl font-bold text-white">CYBERSTRIKE</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        The ultimate futuristic combat experience. 
+                        Download now and join millions of players worldwide.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-orbitron text-lg font-bold mb-4 text-white">QUICK LINKS</h4>
+                    <ul id="footer-links-1" class="space-y-2"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-orbitron text-lg font-bold mb-4 text-white">SUPPORT</h4>
+                    <ul id="footer-links-2" class="space-y-2"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-orbitron text-lg font-bold mb-4 text-white">CONNECT</h4>
+                    <div id="social-links" class="flex gap-4 mb-6"></div>
+                    <div class="text-sm text-gray-500">
+                        <p class="mb-2">
+                            <i class="fas fa-envelope mr-2"></i>
+                            support@cyberstrike.com
+                        </p>
+                        <p>
+                            <i class="fas fa-phone mr-2"></i>
+                            +1-800-GAME-NOW
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-500 text-sm mb-4 md:mb-0">
+                    © 2024 CyberStrike Games. All rights reserved. All trademarks are property of their respective owners.
+                </div>
+                <div id="footer-legal-links" class="flex gap-6"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Layer
+        const navigationData = [
+            { "label": "HOME", "href": "#home", "icon": "fas fa-home" },
+            { "label": "FEATURES", "href": "#features", "icon": "fas fa-star" },
+            { "label": "SCREENSHOTS", "href": "#screenshots", "icon": "fas fa-images" },
+            { "label": "REQUIREMENTS", "href": "#requirements", "icon": "fas fa-desktop" },
+            { "label": "SUPPORT", "href": "#support", "icon": "fas fa-headset" }
+        ];
+
+        const featuresData = [
+            { 
+                "title": "ADVANCED GRAPHICS", 
+                "description": "Ray tracing, 4K textures, and realistic physics for immersive gameplay.",
+                "icon": "fas fa-eye",
+                "color": "text-neon-blue"
+            },
+            { 
+                "title": "MULTIPLAYER MODES", 
+                "description": "Battle with up to 64 players in massive online arenas.",
+                "icon": "fas fa-users",
+                "color": "text-neon-purple"
+            },
+            { 
+                "title": "CUSTOMIZATION", 
+                "description": "Thousands of weapons, armor sets, and character customizations.",
+                "icon": "fas fa-cogs",
+                "color": "text-green-400"
+            },
+            { 
+                "title": "VR SUPPORT", 
+                "description": "Full virtual reality compatibility for ultimate immersion.",
+                "icon": "fas fa-vr-cardboard",
+                "color": "text-yellow-400"
+            }
+        ];
+
+        const requirementsData = [
+            {
+                "type": "MINIMUM",
+                "items": [
+                    { "label": "OS", "value": "Windows 10 64-bit" },
+                    { "label": "Processor", "value": "Intel i5-8400 / Ryzen 5 2600" },
+                    { "label": "Memory", "value": "8 GB RAM" },
+                    { "label": "Graphics", "value": "GTX 1060 6GB / RX 580" },
+                    { "label": "Storage", "value": "85 GB available space" }
+                ]
+            },
+            {
+                "type": "RECOMMENDED",
+                "items": [
+                    { "label": "OS", "value": "Windows 11 64-bit" },
+                    { "label": "Processor", "value": "Intel i7-10700K / Ryzen 7 3700X" },
+                    { "label": "Memory", "value": "16 GB RAM" },
+                    { "label": "Graphics", "value": "RTX 3070 / RX 6800 XT" },
+                    { "label": "Storage", "value": "85 GB SSD" }
+                ]
+            }
+        ];
+
+        const screenshotsData = [
+            { "id": 1, "alt": "CyberStrike gameplay screenshot - city battle", "random": 2 },
+            { "id": 2, "alt": "CyberStrike character customization screen", "random": 3 },
+            { "id": 3, "alt": "CyberStrike multiplayer arena combat", "random": 4 },
+            { "id": 4, "alt": "CyberStrike weapon selection interface", "random": 5 },
+            { "id": 5, "alt": "CyberStrike night mode gameplay", "random": 6 },
+            { "id": 6, "alt": "CyberStrike vehicle combat scene", "random": 7 },
+            { "id": 7, "alt": "CyberStrike base building interface", "random": 8 },
+            { "id": 8, "alt": "CyberStrike boss fight encounter", "random": 9 }
+        ];
+
+        const statsData = [
+            { "label": "Total Downloads", "value": "2.4M", "icon": "fas fa-download", "change": "+12.5%" },
+            { "label": "Active Players", "value": "145K", "icon": "fas fa-users", "change": "+8.2%" },
+            { "label": "Servers Online", "value": "327", "icon": "fas fa-server", "change": "100%" },
+            { "label": "Avg Rating", "value": "4.8/5", "icon": "fas fa-star", "change": "94%" }
+        ];
+
+        const footerLinks1Data = [
+            { "label": "Download Game", "href": "#download" },
+            { "label": "System Requirements", "href": "#requirements" },
+            { "label": "Patch Notes", "href": "#patches" },
+            { "label": "Community", "href": "#community" },
+            { "label": "News & Updates", "href": "#news" }
+        ];
+
+        const footerLinks2Data = [
+            { "label": "Support Center", "href": "#support" },
+            { "label": "FAQ", "href": "#faq" },
+            { "label": "Contact Us", "href": "#contact" },
+            { "label": "Refund Policy", "href": "#refund" },
+            { "label": "Server Status", "href": "#status" }
+        ];
+
+        const socialLinksData = [
+            { "platform": "Discord", "icon": "fab fa-discord", "href": "#", "color": "hover:text-[#5865F2]" },
+            { "platform": "Twitter", "icon": "fab fa-twitter", "href": "#", "color": "hover:text-[#1DA1F2]" },
+            { "platform": "YouTube", "icon": "fab fa-youtube", "href": "#", "color": "hover:text-[#FF0000]" },
+            { "platform": "Reddit", "icon": "fab fa-reddit", "href": "#", "color": "hover:text-[#FF4500]" },
+            { "platform": "Twitch", "icon": "fab fa-twitch", "href": "#", "color": "hover:text-[#9146FF]" }
+        ];
+
+        const footerLegalData = [
+            { "label": "Privacy Policy", "href": "#privacy" },
+            { "label": "Terms of Service", "href": "#terms" },
+            { "label": "Cookie Policy", "href": "#cookies" },
+            { "label": "EULA", "href": "#eula" }
+        ];
+
+        // Render Functions
+        function renderNavigation(items) {
+            return items.map(item => `
+                <li>
+                    <a href="${item.href}" class="flex items-center gap-2 text-gray-400 hover:text-neon-blue transition-colors duration-300">
+                        <i class="${item.icon} text-sm"></i>
+                        ${item.label}
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        function renderFeatures(items) {
+            return items.map(item => `
+                <div class="bg-factory-accent border border-gray-800 rounded-xl p-6 hover:border-neon-blue/50 transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-gray-900 flex items-center justify-center mr-4">
+                            <i class="${item.icon} ${item.color} text-xl"></i>
+                        </div>
+                        <h3 class="font-orbitron text-xl font-bold text-white">${item.title}</h3>
+                    </div>
+                    <p class="text-gray-400">${item.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderRequirements(sections) {
+            return sections.map(section => `
+                <div class="bg-factory-dark border border-gray-800 rounded-lg p-6">
+                    <h3 class="font-orbitron text-2xl font-bold mb-6 text-center ${section.type === 'RECOMMENDED' ? 'text-neon-blue' : 'text-gray-300'}">
+                        ${section.type}
+                    </h3>
+                    <div class="space-y-4">
+                        ${section.items.map(item => `
+                            <div class="flex justify-between items-center py-3 border-b border-gray-800 last:border-b-0">
+                                <span class="text-gray-400">${item.label}</span>
+                                <span class="font-orbitron text-white">${item.value}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderScreenshots(items) {
+            return items.map(item => `
+                <div class="relative group overflow-hidden rounded-lg border border-gray-800">
+                    <img src="https://picsum.photos/400/300?random=${item.random}" 
+                         alt="${item.alt}" 
+                         class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                         loading="lazy">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button class="w-12 h-12 rounded-full bg-neon-blue flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderStats(items) {
+            return items.map(item => `
+                <div class="text-center">
+                    <div class="text-4xl font-orbitron font-bold text-white mb-2">${item.value}</div>
+                    <div class="text-gray-400 mb-1">${item.label}</div>
+                    <div class="flex items-center justify-center text-sm ${item.change.includes('+') ? 'text-green-400' : 'text-neon-blue'}">
+                        <i class="${item.icon} mr-2"></i>
+                        ${item.change}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => `
+                <li>
+                    <a href="${item.href}" class="text-gray-400 hover:text-neon-blue transition-colors text-sm">
+                        ${item.label}
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        function renderSocialLinks(items) {
+            return items.map(item => `
+                <a href="${item.href}" class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center ${item.color} hover:border-current transition-all duration-300">
+                    <i class="${item.icon}"></i>
+                </a>
+            `).join('');
+        }
+
+        function renderLegalLinks(items) {
+            return items.map(item => `
+                <a href="${item.href}" class="text-gray-500 hover:text-white transition-colors text-sm">
+                    ${item.label}
+                </a>
+            `).join('');
+        }
+
+        // Timer Countdown Logic
+        function initializeCountdown() {
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + 90); // 3 months from now
+            
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.querySelectorAll('.timer-digit').forEach(el => {
+                        el.textContent = '00';
+                    });
+                }
+            }
+            
+            updateTimer();
+            const timerInterval = setInterval(updateTimer, 1000);
+            return timerInterval;
+        }
+
+        // Event Handlers
+        function setupEventListeners() {
+            // Navigation click handler (delegated)
+            document.addEventListener('click', function(event) {
+                const link = event.target.closest('a[href^="#"]');
+                if (!link) return;
+                
+                event.preventDefault();
+                const targetId = link.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                }
+            });
+            
+            // Download button
+            document.getElementById('download-btn').addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-3"></i>DOWNLOADING...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Download started! CyberStrike will begin downloading shortly.');
+                    this.innerHTML = '<i class="fas fa-download mr-3"></i>DOWNLOAD NOW (45.2 GB)';
+                    this.disabled = false;
+                }, 1500);
+            });
+            
+            // Theme toggle
+            document.getElementById('theme-toggle').addEventListener('click', function() {
+                document.body.classList.toggle('factory-grid');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('factory-grid')) {
+                    icon.className = 'fas fa-cog text-neon-blue';
+                } else {
+                    icon.className = 'fas fa-cog text-gray-400';
+                }
+            });
+            
+            // Screenshot viewer
+            document.querySelectorAll('#screenshots-grid button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const img = this.closest('.group').querySelector('img');
+                    alert(`Viewing: ${img.alt}`);
+                });
+            });
+        }
+
+        // Initialize Page
+        function initializePage() {
+            // Render all sections
+            document.getElementById('nav-list').innerHTML = renderNavigation(navigationData);
+            document.getElementById('features-grid').innerHTML = renderFeatures(featuresData);
+            document.getElementById('requirements-grid').innerHTML = renderRequirements(requirementsData);
+            document.getElementById('screenshots-grid').innerHTML = renderScreenshots(screenshotsData);
+            document.getElementById('stats-grid').innerHTML = renderStats(statsData);
+            document.getElementById('footer-links-1').innerHTML = renderFooterLinks(footerLinks1Data);
+            document.getElementById('footer-links-2').innerHTML = renderFooterLinks(footerLinks2Data);
+            document.getElementById('social-links').innerHTML = renderSocialLinks(socialLinksData);
+            document.getElementById('footer-legal-links').innerHTML = renderLegalLinks(footerLegalData);
+            
+            // Start countdown timer
+            initializeCountdown();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Simulate live download stats updates
+            setInterval(() => {
+                const stats = document.querySelectorAll('#stats-grid > div > div:first-child');
+                stats.forEach(stat => {
+                    const current = parseInt(stat.textContent.replace(/[^0-9]/g, ''));
+                    const change = Math.floor(Math.random() * 1000);
+                    stat.textContent = (current + change).toLocaleString() + 
+                        (stat.textContent.includes('M') ? 'M' : 
+                         stat.textContent.includes('K') ? 'K' : '');
+                });
+            }, 5000);
+        }
+
+        // Start everything when DOM is loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializePage);
+        } else {
+            initializePage();
+        }
+    </script>
+</body>
+</html>
